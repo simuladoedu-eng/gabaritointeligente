@@ -15,6 +15,7 @@ export function toUiReading(text: string, total: number) {
   const reading = parseReading(text, total);
   return {
     ...reading,
+    answers: [...reading.answers],
     doubtful: [...new Set(reading.doubtful.map((question) => question - 1))].sort((a, b) => a - b),
   };
 }

@@ -30,22 +30,23 @@ function getPrompt(total: number) {
 
 function imageParts(dataUrl: string) {
   const match = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/]+={0,2})$/.exec(dataUrl);
-  if (!match || match[2].length % 4 !== 0) {
+  const mimeType = match?.[1];
+  const base64 = match?.[2];
+  if (!mimeType || !base64 || base64.length % 4 !== 0) {
     throw new Error("Imagem inválida. Envie uma foto JPG, PNG ou WebP.");
   }
-  const base64 = match[2];
   const padding = base64.endsWith("==") ? 2 : base64.endsWith("=") ? 1 : 0;
   const byteLength = (base64.length / 4) * 3 - padding;
   if (byteLength <= 0 || byteLength > MAX_IMAGE_BYTES) {
     throw new Error("A imagem deve ter no máximo 8 MB. Envie uma foto menor.");
   }
-  return { mimeType: match[1], base64 };
+  return { mimeType, base64 };
 }
 
 async function readWithGemini(image: string, total: number) {
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = process.env["GEMINI_API_KEY"];
   if (!apiKey) throw new Error("Google Gemini não está configurado. Adicione GEMINI_API_KEY aos Secrets do backend.");
-  const model = process.env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL;
+  const model = process.env["GEMINI_MODEL"] || DEFAULT_GEMINI_MODEL;
   const imageData = imageParts(image);
   const response = await fetch(
     `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
@@ -85,9 +86,9 @@ async function readWithGemini(image: string, total: number) {
 }
 
 async function readWithOpenAI(image: string, total: number) {
-  const apiKey = process.env.OPENAI_API_KEY;
+  const apiKey = process.env["OPENAI_API_KEY"];
   if (!apiKey) throw new Error("OpenAI não está configurada. Adicione OPENAI_API_KEY aos Secrets do backend.");
-  const model = process.env.OPENAI_MODEL || DEFAULT_OPENAI_MODEL;
+  const model = process.env["OPENAI_MODEL"] || DEFAULT_OPENAI_MODEL;
   imageParts(image);
   const response = await fetch("https://api.openai.com/v1/responses", {
     method: "POST",

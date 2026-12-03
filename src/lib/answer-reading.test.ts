@@ -15,6 +15,7 @@ describe("leitura e conferência de gabaritos", () => {
   });
   it("converte questões duvidosas de 1-based para 0-based sem duplicatas", () => {
     const result = toUiReading('{"student":"Ana","answers":"ABCDE","doubtful":[1,3,3,5]}', 5);
+    expect(result.answers).toEqual(["A", "B", "C", "D", "E"]);
     expect(result.doubtful).toEqual([0, 2, 4]);
   });
   it("rejeita JSON inválido", () => {

@@ -19,3 +19,6 @@ is `src/routes/__root.tsx`.
 | `__root.tsx` | app shell — wraps every page; preserve `<Outlet />` |
 
 `routeTree.gen.ts` is auto-generated. Don't edit it by hand.
+
+## Validação automatizada
+O GitHub Actions executa verificação de tipos, testes, lint dos módulos auditados e build de produção.

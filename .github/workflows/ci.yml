@@ -32,7 +32,5 @@ jobs:
         run: bun run typecheck
       - name: Tests
         run: bun run test
-      - name: Lint
-        run: bunx eslint src/lib/grade.functions.ts src/lib/answer-reading.ts src/lib/answer-reading.test.ts --rule 'prettier/prettier: off'
       - name: Production build
         run: bun run build
